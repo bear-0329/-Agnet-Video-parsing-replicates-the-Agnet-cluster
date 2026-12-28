@@ -1,0 +1,57 @@
+#!/bin/zsh
+# Adapt watch's WhisperX 3.8 flags to the Intel-compatible WhisperX 3.3.2 CLI,
+# keep model downloads inside this workspace, and avoid the Intel OpenMP crash.
+set -e
+HERE="$(cd "$(dirname "$0")" && pwd)"
+WS="$(cd "$HERE/.." && pwd)"
+REAL="$WS/.runtime/whisperx/bin/whisperx"
+MODEL_DIR="$WS/.runtime/model-cache/whisper"
+mkdir -p "$MODEL_DIR" "$WS/.runtime/model-cache/huggingface/hub" "$WS/.runtime/model-cache/torch"
+
+export HF_HOME="$WS/.runtime/model-cache/huggingface"
+export HUGGINGFACE_HUB_CACHE="$WS/.runtime/model-cache/huggingface/hub"
+export TORCH_HOME="$WS/.runtime/model-cache/torch"
+export XDG_CACHE_HOME="$WS/.runtime/model-cache"
+export PYANNOTE_METRICS_ENABLED=0
+# Default multi-thread OpenMP segfaults in libiomp5 on this Intel Mac.
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export KMP_DUPLICATE_LIB_OK=TRUE
+if [[ -z "${http_proxy:-}" && -z "${HTTP_PROXY:-}" ]]; then
+  if nc -z 127.0.0.1 7890 >/dev/null 2>&1; then
+    export http_proxy=http://127.0.0.1:7890 https_proxy=http://127.0.0.1:7890
+    export HTTP_PROXY=http://127.0.0.1:7890 HTTPS_PROXY=http://127.0.0.1:7890
+  fi
+fi
+
+args=()
+skip_next=0
+has_model_dir=0
+has_threads=0
+for arg in "$@"; do
+  if (( skip_next )); then
+    skip_next=0
+    continue
+  fi
+  if [[ "$arg" == "--vad_method" ]]; then
+    skip_next=1
+    continue
+  fi
+  if [[ "$arg" == --vad_method=* ]]; then
+    continue
+  fi
+  if [[ "$arg" == "--model_dir" || "$arg" == --model_dir=* ]]; then
+    has_model_dir=1
+  fi
+  if [[ "$arg" == "--threads" || "$arg" == --threads=* ]]; then
+    has_threads=1
+  fi
+  args+=("$arg")
+done
+if (( ! has_model_dir )); then
+  args+=(--model_dir "$MODEL_DIR")
+fi
+if (( ! has_threads )); then
+  args+=(--threads 1)
+fi
+exec "$REAL" "${args[@]}"

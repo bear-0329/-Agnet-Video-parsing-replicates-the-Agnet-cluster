@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "project_id": "orca-undgVBOeTrQ",
+  "source_sha256": "29a6bd35052805ce08147d4772aeefc36d3f4340ddf272e368cece563d12ab05",
+  "source_fps": 60,
+  "source_frames": 60587,
+  "counts": {
+    "chapters": 18,
+    "shots": 33,
+    "asr_raw": 222,
+    "ocr_candidates": 38,
+    "events": 7
+  },
+  "ranges": "[start,end)",
+  "clips": [
+    {
+      "clip_id": "parallel",
+      "source_range_s": [
+        95,
+        105
+      ],
+      "chapter_ids": [
+        4
+      ],
+      "shot_ids": [
+        4
+      ],
+      "cue_ids": [
+        20,
+        21,
+        22
+      ],
+      "local_cues_s": [
+        [
+          0,
+          3.1
+        ],
+        [
+          3.1,
+          8.99
+        ],
+        [
+          8.99,
+          10
+        ]
+      ],
+      "ocr_ids": [],
+      "output_fps": 30,
+      "frame_count": 300,
+      "size": [
+        1280,
+        720
+      ],
+      "checkpoints": [
+        {
+          "at_source_s": 95.5,
+          "source_frame": 5730,
+          "output_frame": 15,
+          "state": "dispatch"
+        },
+        {
+          "at_source_s": 96.5,
+          "source_frame": 5790,
+          "output_frame": 45,
+          "state": "running"
+        },
+        {
+          "at_source_s": 98,
+          "source_frame": 5880,
+          "output_frame": 90,
+          "state": "partial_complete"
+        },
+        {
+          "at_source_s": 99,
+          "source_frame": 5940,
+          "output_frame": 120,
+          "state": "results_ready"
+        },
+        {
+          "at_source_s": 101.5,
+          "source_frame": 6090,
+          "output_frame": 195,
+          "state": "merge"
+        },
+        {
+          "at_source_s": 103,
+          "source_frame": 6180,
+          "output_frame": 240,
+          "state": "running"
+        },
+        {
+          "at_source_s": 104,
+          "source_frame": 6240,
+          "output_frame": 270,
+          "state": "complete"
+        }
+      ]
+    },
+    {
+      "clip_id": "boundary",
+      "source_range_s": [
+        107,
+        112
+      ],
+      "chapter_ids": [
+        4,
+        5
+      ],
+      "shot_ids": [
+        4
+      ],
+      "cue_ids": [
+        22,
+        23
+      ],
+      "ocr_ids": [
+        12
+      ]
+    },
+    {
+      "clip_id": "supervisor",
+      "source_range_s": [
+        833,
+        848
+      ],
+      "chapter_ids": [
+        16
+      ],
+      "shot_ids": [
+        32
+      ],
+      "cue_ids": [
+        180,
+        181,
+        182,
+        183,
+        184
+      ],
+      "ocr_ids": [],
+      "initial_status": "needs_review"
+    },
+    {
+      "clip_id": "tail",
+      "source_range_s": [
+        1008.61,
+        1009.783
+      ],
+      "chapter_ids": [
+        18
+      ],
+      "shot_ids": [
+        33
+      ],
+      "cue_ids": [
+        222
+      ],
+      "local_cues_s": [
+        [
+          0,
+          1.173
+        ]
+      ],
+      "ocr_ids": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "orca-undgVBOeTrQ",
+  "title": "八种 AI 智能体工作流编排模式",
+  "source": "00_source/reference.mp4",
+  "sha256": "29a6bd35052805ce08147d4772aeefc36d3f4340ddf272e368cece563d12ab05",
+  "fps": 60,
+  "duration_seconds": 1009.783,
+  "frames": 60587,
+  "analysis": "01_analysis",
+  "review": "02_review/review.json",
+  "review_status": "局部复核初稿",
+  "goal": "知识类视频解析与复刻"
+}

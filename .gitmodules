@@ -1,0 +1,3 @@
+[submodule "vendor/rea-video"]
+	path = vendor/rea-video
+	url = https://github.com/JuneYaooo/rea-video.git

@@ -1,0 +1,15 @@
+#!/bin/zsh
+# Run the workspace copy of the watch skill, using this workspace's yt-dlp and WhisperX.
+WS="$(cd "$(dirname "$0")/.." && pwd)"
+export PATH="$WS/bin:$HOME/.local/bin:$PATH"
+export WATCH_WHISPERX_BIN="$WS/.runtime/whisperx/bin/whisperx-watch"
+export WATCH_WHISPER_BACKEND="${WATCH_WHISPER_BACKEND:-whisperx}"
+export WATCH_ENGINE="${WATCH_ENGINE:-local}"
+export WATCH_WHISPERX_MODEL="${WATCH_WHISPERX_MODEL:-small}"
+export WATCH_WHISPERX_DEVICE="${WATCH_WHISPERX_DEVICE:-cpu}"
+export WATCH_WHISPERX_COMPUTE_TYPE="${WATCH_WHISPERX_COMPUTE_TYPE:-int8}"
+export HF_HOME="$WS/.runtime/model-cache/huggingface"
+export HUGGINGFACE_HUB_CACHE="$WS/.runtime/model-cache/huggingface/hub"
+export TORCH_HOME="$WS/.runtime/model-cache/torch"
+export XDG_CACHE_HOME="$WS/.runtime/model-cache"
+exec python3 "$WS/vendor/claude-video/skills/watch/scripts/watch.py" "$@"

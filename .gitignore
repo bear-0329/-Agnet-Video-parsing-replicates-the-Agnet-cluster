@@ -1,0 +1,11 @@
+.DS_Store
+.runtime/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+projects/*/00_source/
+projects/*/01_analysis/
+projects/*/05_render/preview.mp4
+projects/*/05_render/final.mp4
